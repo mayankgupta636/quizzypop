@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizzypop · Teacher Portal</title>
+    <script>
+      (function syncThemeFromStorage() {
+        try {
+          const savedTheme = localStorage.getItem("quizzypop:theme");
+          if (savedTheme) {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+          }
+        } catch (err) {
+          /* no-op */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div>
+          <h1>Quizzypop · Teacher Portal</h1>
+          <p>Secure workspace for admin1/admin2 to build quizzes and monitor attempts.</p>
+          <p class="text-muted">Need the student view? <a href="index.html">Open the quiz hub</a>.</p>
+        </div>
+        <label class="theme-toggle">
+          <input type="checkbox" id="theme-toggle-input" checked />
+          <span>Dark theme</span>
+        </label>
+      </header>
+      <main>
+        <section id="teacher-screen" class="screen active">
+          <article class="card" id="teacher-login-card">
+            <h2>Teacher login</h2>
+            <p class="text-muted">Only <strong>admin1</strong> and <strong>admin2</strong> are authorized.</p>
+            <form id="teacher-login-form" style="display:grid;gap:14px;margin-top:10px;">
+              <div class="form-group">
+                <label for="teacher-username">Username</label>
+                <input id="teacher-username" name="username" type="text" placeholder="admin1" required />
+              </div>
+              <div class="form-group">
+                <label for="teacher-password">Password</label>
+                <input id="teacher-password" name="password" type="password" placeholder="••••••" required />
+              </div>
+              <button class="primary-btn" type="submit">Login as teacher</button>
+            </form>
+          </article>
+
+          <section id="teacher-shell" class="teacher-shell" hidden>
+            <article class="card admin-card">
+              <div class="section-title">
+                <div>
+                  <h2>Builder</h2>
+                  <p class="badge" id="teacher-status">Teacher login required</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <span class="text-muted" id="teacher-meta"></span>
+                  <button class="ghost-btn" type="button" id="teacher-logout">Logout</button>
+                </div>
+              </div>
+              <p class="text-muted">Draft MCQs, publish them instantly, and copy the share link to send to students.</p>
+              <form id="quiz-builder-form" class="builder-form" style="display:grid;gap:18px;">
+                <div class="admin-grid">
+                  <div class="form-group">
+                    <label for="builder-title">Quiz title</label>
+                    <input id="builder-title" name="builder-title" type="text" placeholder="Weekly recap" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-subject">Subject</label>
+                    <input id="builder-subject" name="builder-subject" type="text" placeholder="Mathematics" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-duration">Duration (minutes)</label>
+                    <input id="builder-duration" name="builder-duration" type="number" min="1" max="90" value="10" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="builder-description">Summary</label>
+                    <input id="builder-description" name="builder-description" type="text" placeholder="Covers chapter 5" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="builder-question">Question prompt</label>
+                  <textarea id="builder-question" name="builder-question" rows="3" placeholder="Type the question stem"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="builder-explanation">Explanation (optional)</label>
+                  <textarea id="builder-explanation" name="builder-explanation" rows="2" placeholder="Reasoning or tip"></textarea>
+                </div>
+                <div class="builder-options">
+                  <div class="builder-option">
+                    <input type="text" placeholder="Option A" data-builder-option="opt-a" />
+                    <label><input type="radio" name="builder-correct" value="opt-a" />Correct</label>
+                  </div>
+                  <div class="builder-option">
+                    <input type="text" placeholder="Option B" data-builder-option="opt-b" />
+                    <label><input type="radio" name="builder-correct" value="opt-b" />Correct</label>
+                  </div>
+                  <div class="builder-option">
+                    <input type="text" placeholder="Option C" data-builder-option="opt-c" />
+                    <label><input type="radio" name="builder-correct" value="opt-c" />Correct</label>
+                  </div>
+                  <div class="builder-option">
+                    <input type="text" placeholder="Option D" data-builder-option="opt-d" />
+                    <label><input type="radio" name="builder-correct" value="opt-d" />Correct</label>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                  <button class="secondary-btn" type="button" id="builder-add-question">Add question to draft</button>
+                  <button class="ghost-btn" type="button" id="builder-reset">Reset draft</button>
+                  <button class="primary-btn" type="submit">Publish quiz</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card" id="builder-questions-card">
+              <div class="section-title">
+                <h2>Draft questions</h2>
+                <p class="text-muted" id="draft-count">0 ready</p>
+              </div>
+              <div id="builder-questions-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="section-title">
+                <h2>Custom quizzes</h2>
+                <button class="ghost-btn" type="button" id="refresh-quizzes">Refresh</button>
+              </div>
+              <div id="teacher-custom-list" class="card-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="section-title">
+                <h2>Attempt history</h2>
+                <button class="ghost-btn" type="button" id="refresh-attempts">Refresh</button>
+              </div>
+              <div class="attempts-list">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Roll</th>
+                      <th>Quiz</th>
+                      <th>Status</th>
+                      <th>Score</th>
+                      <th>Tab warnings</th>
+                      <th>Completed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teacher-attempts-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="warning-banner" id="warning-banner"></div>
+    <script type="module" src="scripts/teacher.js"></script>
+  </body>
+</html>

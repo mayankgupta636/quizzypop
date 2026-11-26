@@ -1,0 +1,13 @@
+{
+  "name": "quizzypop",
+  "version": "1.0.0",
+  "description": "Quizzypop – responsive MCQ quiz experience with offline persistence",
+  "type": "module",
+  "scripts": {
+    "dev": "npx http-server . -c-1 -p 4173",
+    "test": "node scripts/smoke-test.js"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

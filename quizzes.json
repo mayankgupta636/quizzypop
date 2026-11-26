@@ -1,0 +1,130 @@
+[
+  {
+    "id": "science-foundations",
+    "subject": "Science",
+    "title": "Science Foundations",
+    "description": "Quick sweep through core physics, chemistry, and biology facts.",
+    "durationSeconds": 600,
+    "questions": [
+      {
+        "id": "sf-1",
+        "prompt": "What does DNA stand for?",
+        "explanation": "DNA stands for Deoxyribonucleic Acid and carries genetic instructions.",
+        "options": [
+          { "id": "sf-1-a", "label": "Deoxyribonucleic Acid", "isCorrect": true },
+          { "id": "sf-1-b", "label": "Dinucleic Acid", "isCorrect": false },
+          { "id": "sf-1-c", "label": "Deoxyribonitric Acid", "isCorrect": false },
+          { "id": "sf-1-d", "label": "Dual Nitrogen Acid", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "sf-2",
+        "prompt": "Which planet has the largest number of moons?",
+        "explanation": "Saturn currently holds the record for confirmed moons.",
+        "options": [
+          { "id": "sf-2-a", "label": "Jupiter", "isCorrect": false },
+          { "id": "sf-2-b", "label": "Saturn", "isCorrect": true },
+          { "id": "sf-2-c", "label": "Mars", "isCorrect": false },
+          { "id": "sf-2-d", "label": "Neptune", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "sf-3",
+        "prompt": "What is the SI unit of electric current?",
+        "explanation": "The ampere (A) is the SI base unit for electric current.",
+        "options": [
+          { "id": "sf-3-a", "label": "Volt", "isCorrect": false },
+          { "id": "sf-3-b", "label": "Ohm", "isCorrect": false },
+          { "id": "sf-3-c", "label": "Ampere", "isCorrect": true },
+          { "id": "sf-3-d", "label": "Coulomb", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "sf-4",
+        "prompt": "Which gas is primarily responsible for the greenhouse effect on Earth?",
+        "explanation": "Carbon dioxide is the leading contributor among greenhouse gases.",
+        "options": [
+          { "id": "sf-4-a", "label": "Oxygen", "isCorrect": false },
+          { "id": "sf-4-b", "label": "Nitrogen", "isCorrect": false },
+          { "id": "sf-4-c", "label": "Carbon Dioxide", "isCorrect": true },
+          { "id": "sf-4-d", "label": "Helium", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "sf-5",
+        "prompt": "Which part of the cell is responsible for producing energy?",
+        "explanation": "Mitochondria convert nutrients into ATP, the energy currency.",
+        "options": [
+          { "id": "sf-5-a", "label": "Ribosome", "isCorrect": false },
+          { "id": "sf-5-b", "label": "Mitochondria", "isCorrect": true },
+          { "id": "sf-5-c", "label": "Golgi apparatus", "isCorrect": false },
+          { "id": "sf-5-d", "label": "Nucleus", "isCorrect": false }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "world-history",
+    "subject": "History",
+    "title": "World History Highlights",
+    "description": "Landmark events across civilizations and eras.",
+    "durationSeconds": 540,
+    "questions": [
+      {
+        "id": "wh-1",
+        "prompt": "Which empire built Machu Picchu?",
+        "explanation": "Machu Picchu was constructed by the Inca Empire in the 15th century.",
+        "options": [
+          { "id": "wh-1-a", "label": "Aztec", "isCorrect": false },
+          { "id": "wh-1-b", "label": "Mayan", "isCorrect": false },
+          { "id": "wh-1-c", "label": "Inca", "isCorrect": true },
+          { "id": "wh-1-d", "label": "Olmec", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "wh-2",
+        "prompt": "Who was the first woman to fly solo across the Atlantic Ocean?",
+        "explanation": "Amelia Earhart completed the solo flight in 1932.",
+        "options": [
+          { "id": "wh-2-a", "label": "Sally Ride", "isCorrect": false },
+          { "id": "wh-2-b", "label": "Valentina Tereshkova", "isCorrect": false },
+          { "id": "wh-2-c", "label": "Amelia Earhart", "isCorrect": true },
+          { "id": "wh-2-d", "label": "Bessie Coleman", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "wh-3",
+        "prompt": "The Magna Carta was signed in which year?",
+        "explanation": "King John of England sealed the Magna Carta in 1215.",
+        "options": [
+          { "id": "wh-3-a", "label": "1066", "isCorrect": false },
+          { "id": "wh-3-b", "label": "1215", "isCorrect": true },
+          { "id": "wh-3-c", "label": "1492", "isCorrect": false },
+          { "id": "wh-3-d", "label": "1776", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "wh-4",
+        "prompt": "Which revolution is associated with the storming of the Bastille?",
+        "explanation": "The French Revolution began with the storming of the Bastille in 1789.",
+        "options": [
+          { "id": "wh-4-a", "label": "American Revolution", "isCorrect": false },
+          { "id": "wh-4-b", "label": "French Revolution", "isCorrect": true },
+          { "id": "wh-4-c", "label": "Russian Revolution", "isCorrect": false },
+          { "id": "wh-4-d", "label": "Industrial Revolution", "isCorrect": false }
+        ]
+      },
+      {
+        "id": "wh-5",
+        "prompt": "Who was the first emperor of China?",
+        "explanation": "Qin Shi Huang unified China and became its first emperor.",
+        "options": [
+          { "id": "wh-5-a", "label": "Sun Yat-sen", "isCorrect": false },
+          { "id": "wh-5-b", "label": "Qin Shi Huang", "isCorrect": true },
+          { "id": "wh-5-c", "label": "Wu Zetian", "isCorrect": false },
+          { "id": "wh-5-d", "label": "Kublai Khan", "isCorrect": false }
+        ]
+      }
+    ]
+  }
+]

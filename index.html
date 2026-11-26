@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizzypop</title>
+    <script>
+      (function syncThemeFromStorage() {
+        try {
+          const savedTheme = localStorage.getItem("quizzypop:theme");
+          if (savedTheme) {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+          }
+        } catch (err) {
+          /* no-op */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div>
+          <h1>Quizzypop</h1>
+          <p>Modern MCQ quizzes with live autosave, guardrails, and silky UI.</p>
+          <p id="login-meta" class="text-muted">Login to get started.</p>
+        </div>
+        <label class="theme-toggle">
+          <input type="checkbox" id="theme-toggle-input" checked />
+          <span>Dark theme</span>
+        </label>
+      </header>
+      <main>
+        <section id="landing-screen" class="screen active">
+          <article class="card">
+            <h2>Quick login</h2>
+            <p class="text-muted">Track attempts by name and roll number.</p>
+            <form id="login-form" style="display:grid;gap:12px;margin-top:10px;">
+              <div class="form-group">
+                <label for="student-name">Name</label>
+                <input id="student-name" name="name" type="text" placeholder="Aanya Patel" required />
+              </div>
+              <div class="form-group">
+                <label for="student-roll">Roll number</label>
+                <input id="student-roll" name="roll" type="text" placeholder="PHY-032" required />
+              </div>
+              <button class="primary-btn" type="submit">Login</button>
+            </form>
+            <div id="resume-banner" class="resume-banner" hidden>
+              <strong>Previous quiz detected</strong>
+              <p class="text-muted">Resume <strong data-quiz-title>your quiz</strong> where you left off or discard the draft.</p>
+              <div class="actions">
+                <button class="primary-btn" type="button" data-resume>Resume quiz</button>
+                <button class="ghost-btn" type="button" data-discard>Discard</button>
+              </div>
+            </div>
+            <div id="share-alert" class="share-alert" hidden>
+              <div>
+                <p class="text-muted">Teacher shared a quiz.</p>
+                <strong>Quiz title</strong>
+              </div>
+              <button class="primary-btn" type="button" data-share-start>Start quiz</button>
+            </div>
+            <p class="text-muted" style="margin-top:12px;">
+              Teachers: manage quizzes via the dedicated <a href="teacher.html">portal</a>.
+            </p>
+          </article>
+
+          <div class="section-title" style="margin-top:10px;">
+            <h2>Pick a quiz</h2>
+            <p id="catalog-error" class="text-muted"></p>
+          </div>
+          <div id="quiz-grid" class="card-grid"></div>
+
+          <div class="section-title" style="margin-top:20px;">
+            <h2>Attempts history</h2>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="secondary-btn" type="button" id="export-attempts">Export JSON</button>
+              <button class="ghost-btn" type="button" id="clear-attempts">Clear history</button>
+            </div>
+          </div>
+          <div class="attempts-list">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Roll</th>
+                  <th>Quiz</th>
+                  <th>Status</th>
+                  <th>Score</th>
+                  <th>Tab warnings</th>
+                  <th>Completed</th>
+                </tr>
+              </thead>
+              <tbody id="attempts-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="quiz-screen" class="screen">
+          <div class="quiz-shell">
+            <div>
+              <div class="section-title">
+                <h2 id="quiz-title">Quiz</h2>
+                <div class="badge" id="timer-badge">00:00</div>
+              </div>
+              <div class="badge warn" id="guard-badge">Tab warnings 0/0</div>
+              <div class="quiz-progress" id="progress-dots"></div>
+            </div>
+            <div>
+              <div class="badge" id="status-pill">0 answered</div>
+              <div id="question-container"></div>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="secondary-btn" type="button" id="prev-question">Back</button>
+            <button class="ghost-btn" type="button" id="submit-quiz">Submit quiz</button>
+            <button class="primary-btn" type="button" id="next-question">Next</button>
+          </div>
+        </section>
+
+        <section id="results-screen" class="screen">
+          <div class="result-card" id="results-summary"></div>
+          <div class="nav-row">
+            <button class="secondary-btn" type="button" id="results-dashboard">Back to dashboard</button>
+            <button class="primary-btn" type="button" id="results-retry">Retry quiz</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="warning-banner" id="warning-banner"></div>
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>
